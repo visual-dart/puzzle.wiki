@@ -1,6 +1,10 @@
-```xm;
 <!DOCTYPE xml>
-<D:Page xmlns:D="https://github.com/miao17game/xdml/wiki/xdml" xmlns:Flutter="https://github.com/flutter/flutter/wiki" path="./demo.dart" class="MyApp">
+<D:Page 
+  xmlns:D="https://github.com/miao17game/xdml/wiki/xdml"
+  xmlns:F="https://github.com/flutter/flutter/wiki"
+  path="./demo.dart"
+  class="MyApp"
+>
     <D:Reference>
         <D:Library name="mogician.example.demo"></D:Library>
         <D:Package name="flutter/material.dart"></D:Package>
@@ -16,4 +20,3 @@
         </Scaffold>
     </MaterialApp>
 </D:Page>
-```
