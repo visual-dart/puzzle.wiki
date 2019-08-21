@@ -1,15 +1,15 @@
 ```xml
 <!DOCTYPE xml>
-<D:Page 
-  xmlns:D="https://github.com/miao17game/xdml/wiki/xdml"
-  xmlns:F="https://github.com/flutter/flutter/wiki"
-  path="./demo.dart"
+<xdml:Page 
+  xmlns:xdml="https://github.com/miao17game/xdml/wiki/xdml" 
+  xmlns:flutter="https://github.com/flutter/flutter/wiki" 
+  path="./demo.dart" 
   class="MyApp"
 >
-    <D:Reference>
-        <D:Library name="mogician.example.demo"></D:Library>
-        <D:Package name="flutter/material.dart"></D:Package>
-    </D:Reference>
+    <xdml:Reference>
+        <xdml:Library name="mogician.example.demo"></xdml:Library>
+        <xdml:Package name="flutter/material.dart"></xdml:Package>
+    </xdml:Reference>
     <MaterialApp title="{{ this.titleText }}">
         <Scaffold slot="home">
             <AppBar slot="appBar">
@@ -20,4 +20,5 @@
             </Center>
         </Scaffold>
     </MaterialApp>
-</D:Page>
+</xdml:Page>
+```
