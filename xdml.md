@@ -1,4 +1,4 @@
-```xml
+```xaml
 <!DOCTYPE xdml>
 <x:Page
         xmlns:x="https://github.com/miao17game/xdml/wiki/xdml"
