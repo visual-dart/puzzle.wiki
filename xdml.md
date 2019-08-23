@@ -9,18 +9,31 @@
     <x:Reference>
         <x:Import path="package:flutter/material.dart"></x:Import>
     </x:Reference>
-    <MaterialApp bind:title="titleText">
-        <Scaffold x:slot="home">
-            <AppBar x:slot="appBar">
-                <Text x:slot="title">{{ 'Welcome to Flutter' + ' ' + _platformVersion }}</Text>
-            </AppBar>
-            <Column x:slot="body">
+    <x:Template x:ref="appBarTpl">
+        <AppBar x:slot="appBar">
+            <Text x:slot="title">{{ 'Welcome to Flutter' + ' ' + _platformVersion }}</Text>
+        </AppBar>
+    </x:Template>
+    <x:Template x:ref="fuckYou">fuck you !</x:Template>
+    <MaterialApp
+            x:host="build"
+            bind:title="titleText">
+        <Scaffold
+                x:slot="home"
+                bind:appBar="appBarTpl">
+            <Text
+                    x:slot="body"
+                    x:if="a == null">xxxxxx</Text>
+            <Column
+                    x:slot="body"
+                    x:else=""
+                    bind:mainAxisAlignment="MainAxisAlignment.center">
                 <x:NodeList
                         x:slot="children"
                         type="Widget">
-                    <Text>{{ a['b'] + '2#232#' }}</Text>
+                    <Text x:if="a is Map<dynamic, dynamic> && a.containsKey('b')">{{ a['b'] + '2#232#' }}</Text>
                     <Text>{{ a['b'] + '2#242#' }}</Text>
-                    <Text>{{ a['b'] + '2#252#' }}</Text>
+                    <Text>{{ fuckYou }}</Text>
                 </x:NodeList>
             </Column>
         </Scaffold>
