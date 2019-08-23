@@ -91,6 +91,7 @@ class _MyAppState extends State<MyApp> {
     print(_inner(a['a']));
     var titleText = this.titleText;
     var _platformVersion = this._platformVersion;
+    // generated automatically
     return bindXDML(context, a, titleText, _platformVersion);
   }
 }
