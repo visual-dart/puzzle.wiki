@@ -1,3 +1,4 @@
+> main.xaml
 ```xaml
 <!DOCTYPE xdml>
 <x:Page
@@ -41,6 +42,7 @@
 </x:Page>
 ```
 
+> main.dart
 ```dart
 import 'dart:async';
 import 'package:flutter/services.dart';
@@ -91,6 +93,33 @@ class _MyAppState extends State<MyApp> {
     var _platformVersion = this._platformVersion;
     return bindXDML(context, a, titleText, _platformVersion);
   }
+}
+
+```
+
+> main.binding.dart
+```dart
+import 'package:flutter/material.dart';
+
+Widget bindXDML(BuildContext context, dynamic a, dynamic titleText,
+    dynamic _platformVersion) {
+  var appBarTpl =
+      AppBar(title: Text('Welcome to Flutter' + ' ' + _platformVersion));
+  var fuckYou = 'fuck you !';
+  return MaterialApp(
+      title: titleText,
+      home: Scaffold(
+          appBar: appBarTpl,
+          body: a == null
+              ? Text('xxxxxx')
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                      if (a is Map<dynamic, dynamic> && a.containsKey('b'))
+                        Text(a['b'] + '2#232#'),
+                      Text(a['b'] + '2#242#'),
+                      Text(fuckYou)
+                    ])));
 }
 
 ```
