@@ -27,7 +27,7 @@
             <Column
                     x:slot="body"
                     x:else=""
-                    bind:mainAxisAlignment="MainAxisAlignment.center">
+                    mainAxisAlignment="{{ MainAxisAlignment.center }}">
                 <x:NodeList
                         x:slot="children"
                         type="Widget">
