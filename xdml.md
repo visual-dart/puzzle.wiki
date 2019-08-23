@@ -97,7 +97,8 @@ class _MyAppState extends State<MyApp> {
 
 ```
 
-> main.binding.dart(generated automatically)
+generated automatically:
+> main.binding.dart
 ```dart
 import 'package:flutter/material.dart';
 
