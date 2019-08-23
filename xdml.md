@@ -40,3 +40,57 @@
     </MaterialApp>
 </x:Page>
 ```
+
+```dart
+import 'dart:async';
+import 'package:flutter/services.dart';
+import 'package:xdml/metadata.dart';
+import 'package:demo/demo.dart';
+import 'package:flutter/material.dart';
+import 'main.binding.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatefulWidget {
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+@Binding('main.xaml')
+class _MyAppState extends State<MyApp> {
+  String _platformVersion = 'Unknown';
+  final String titleText = 'Hello World';
+  int _inner(int v) {
+    return 555555 + v;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    initPlatformState();
+  }
+
+  Future<void> initPlatformState() async {
+    String platformVersion;
+    try {
+      platformVersion = await Demo.platformVersion;
+    } on PlatformException {
+      platformVersion = 'Failed to get platform version.';
+    }
+    if (!mounted) return;
+    setState(() {
+      _platformVersion = platformVersion;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var a = {"a": 23, "b": "2342"};
+    print(_inner(a['a']));
+    var titleText = this.titleText;
+    var _platformVersion = this._platformVersion;
+    return bindXDML(context, a, titleText, _platformVersion);
+  }
+}
+
+```
