@@ -10,7 +10,7 @@
         <x:Import path="package:flutter/material.dart"></x:Import>
     </x:Reference>
     <x:Template x:ref="appBarTpl">
-        <AppBar x:slot="appBar">
+        <AppBar>
             <Text x:slot="title">{{ 'Welcome to Flutter' + ' ' + _platformVersion }}</Text>
         </AppBar>
     </x:Template>
