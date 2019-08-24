@@ -1,39 +1,57 @@
 > main.xaml
 ```xaml
 <!DOCTYPE xdml>
+<!-- Page -->
 <x:Page
         xmlns:x="https://github.com/miao17game/xdml/wiki/xdml"
         xmlns:bind="https://github.com/miao17game/xdml/wiki/bind"
         xmlns:flutter="https://github.com/flutter/flutter/wiki"
         path="./demo.dart"
         class="MyApp">
+    <!-- ReferenceGroup -->
     <x:Reference>
         <x:Import path="package:flutter/material.dart"></x:Import>
     </x:Reference>
-    <x:Template x:ref="appBarTpl">
+    <!-- PartialVuiew -->
+    <x:ViewUnit ref="appBarTpl">
         <AppBar>
             <Text x:slot="title">{{ 'Welcome to Flutter' + ' ' + _platformVersion }}</Text>
         </AppBar>
-    </x:Template>
-    <x:Template x:ref="fuckYou">fuck you !</x:Template>
+    </x:ViewUnit>
+    <x:ViewUnit ref="fuckYou">fuck you !</x:ViewUnit>
+    <!-- PartialVuiewFn -->
+    <x:ViewGenerator
+            ref="itemFn"
+            pass-context="BuildContext"
+            pass-index="int"
+            namedPass-source-xxx="String"
+            var-ctx="context">
+        <x:Execution>print("woshinidie")</x:Execution>
+        <x:Execution>print(ctx)</x:Execution>
+        <Text x:if="index % 2 == 0">123456</Text>
+        <Text x:else="">654321</Text>
+    </x:ViewGenerator>
+    <!-- Host -->
     <MaterialApp
             x:host="build"
             bind:title="titleText">
         <Scaffold
                 x:slot="home"
                 bind:appBar="appBarTpl">
-            <Text
+            <ListView.builder
                     x:slot="body"
-                    x:if="a == null">xxxxxx</Text>
+                    x:if="a == null"
+                    itemCount="{{ list.length }}"
+                    itemBuilder="{{ itemFn }}" />
             <Column
                     x:slot="body"
                     x:else=""
-                    mainAxisAlignment="{{ MainAxisAlignment.center }}">
+                    bind:mainAxisAlignment="MainAxisAlignment.center">
                 <x:NodeList
                         x:slot="children"
                         type="Widget">
                     <Text x:if="a is Map<dynamic, dynamic> && a.containsKey('b')">{{ a['b'] + '2#232#' }}</Text>
-                    <Text>{{ a['b'] + '2#242#' }}</Text>
+                    <Text x:else="">666</Text>
                     <Text>{{ fuckYou }}</Text>
                 </x:NodeList>
             </Column>
@@ -89,10 +107,10 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     var a = {"a": 23, "b": "2342"};
     print(_inner(a['a']));
+    var list = [1, 2, 3, 4, 5, 6, 7, 8];
     var titleText = this.titleText;
     var _platformVersion = this._platformVersion;
-    // generated automatically
-    return bindXDML(context, a, titleText, _platformVersion);
+    return bindXDML(context, a, list, titleText, _platformVersion);
   }
 }
 
@@ -103,23 +121,29 @@ generated automatically:
 ```dart
 import 'package:flutter/material.dart';
 
-Widget bindXDML(BuildContext context, dynamic a, dynamic titleText,
-    dynamic _platformVersion) {
+Widget bindXDML(BuildContext context, dynamic a, dynamic list,
+    dynamic titleText, dynamic _platformVersion) {
   var appBarTpl =
       AppBar(title: Text('Welcome to Flutter' + ' ' + _platformVersion));
   var fuckYou = 'fuck you !';
+  var itemFn = (BuildContext context, int index) {
+    var ctx = context;
+    print("woshinidie");
+    print(ctx);
+    return index % 2 == 0 ? Text('123456') : Text('654321');
+  };
   return MaterialApp(
       title: titleText,
       home: Scaffold(
           appBar: appBarTpl,
           body: a == null
-              ? Text('xxxxxx')
+              ? ListView.builder(itemCount: list.length, itemBuilder: itemFn)
               : Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                      if (a is Map<dynamic, dynamic> && a.containsKey('b'))
-                        Text(a['b'] + '2#232#'),
-                      Text(a['b'] + '2#242#'),
+                      a is Map<dynamic, dynamic> && a.containsKey('b')
+                          ? Text(a['b'] + '2#232#')
+                          : Text('666'),
                       Text(fuckYou)
                     ])));
 }
