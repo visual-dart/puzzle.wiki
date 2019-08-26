@@ -10,9 +10,9 @@
         class="MyApp">
 
     <!-- ReferenceGroup -->
-    <x:Reference>
+    <x:ReferenceGroup>
         <x:Import path="package:flutter/material.dart"></x:Import>
-    </x:Reference>
+    </x:ReferenceGroup>
 
     <!-- PartialVuiew -->
     <x:ViewUnit ref="appBarTpl">
@@ -23,8 +23,8 @@
 
     <x:ViewUnit ref="fuckYou">fuck you !</x:ViewUnit>
 
-    <!-- PartialVuiewFn -->
-    <x:ViewGenerator
+    <!-- ViewBuilder -->
+    <x:ViewBuilder
             ref="itemFn"
             pass-context="BuildContext"
             pass-index="int"
@@ -34,7 +34,7 @@
         <x:Execution>print(ctx)</x:Execution>
         <Text x:if="index % 2 == 0">123456</Text>
         <Text x:else="">654321</Text>
-    </x:ViewGenerator>
+    </x:ViewBuilder>
 
     <!-- Host -->
     <MaterialApp
@@ -48,6 +48,23 @@
                     x:if="a == null"
                     itemCount="{{ list.length }}"
                     itemBuilder="{{ itemFn }}" />
+            <ListView.builder
+                    x:slot="body"
+                    x:else-if="a == 34523"
+                    itemCount="{{ list.length }}">
+                <!-- Inner ViewBuilder -->
+                <x:ViewBuilder
+                        x:slot="itemBuilder"
+                        pass-context="BuildContext"
+                        pass-index="int"
+                        namedPass-source-xxx="String"
+                        var-ctx="666">
+                    <x:Execution>print("woshinidie")</x:Execution>
+                    <x:Execution>print(ctx)</x:Execution>
+                    <Text x:if="index % 2 == 0">123456</Text>
+                    <Text x:else="">654321</Text>
+                </x:ViewBuilder>
+            </ListView.builder>
             <Column
                     x:slot="body"
                     x:else-if="a == 2222"
@@ -56,16 +73,18 @@
                         x:slot="children"
                         type="Widget">
                     <Text x:if="a is Map<dynamic, dynamic> && a.containsKey('b')">{{ a['b'] + '2#232#' }}</Text>
-                    <Text x:else-if="a == 55">666</Text>
-                    <Text x:else-if="a == 556">6667</Text>
-                    <Text x:else-if="a == 999">6467</Text>
-                    <Text x:else="">999</Text>
+                    <Text x:else-if="a == 55">yyyyyyyyyyyy</Text>
+                    <Text x:else-if="a == 556">tttttttttttt</Text>
+                    <Text x:else-if="a == 999">rrrrrrrrrrrr</Text>
+                    <Text x:else-if="a == 876">qqqqqqqqqq</Text>
+                    <Text x:if="a == 999">wwwwwwwwww</Text>
+                    <Text x:else-if="a == 5">eeeeeeeeeeeee</Text>
                     <Text>{{ fuckYou }}</Text>
                 </x:NodeList>
             </Column>
             <Text
                     x:slot="body"
-                    x:else="">sbdx</Text>
+                    x:else="">sbdx--wriririrriririri</Text>
         </Scaffold>
     </MaterialApp>
 
@@ -142,7 +161,7 @@ Widget bindXDML(BuildContext context, dynamic a, dynamic list,
     var ctx = context;
     print("woshinidie");
     print(ctx);
-    return;
+    return index % 2 == 0 ? Text('123456') : Text('654321');
   };
   return MaterialApp(
       title: titleText,
@@ -150,23 +169,38 @@ Widget bindXDML(BuildContext context, dynamic a, dynamic list,
           appBar: appBarTpl,
           body: a == null
               ? ListView.builder(itemCount: list.length, itemBuilder: itemFn)
-              : a == 2222
-                  ? Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                          if (a is Map<dynamic, dynamic> && a.containsKey('b'))
-                            Text(a['b'] + '2#232#')
-                          else if (a == 55)
-                            Text('666')
-                          else if (a == 556)
-                            Text('6667')
-                          else if (a == 999)
-                            Text('6467')
-                          else
-                            Text('999'),
-                          Text(fuckYou)
-                        ])
-                  : Text('sbdx')));
+              : a == 34523
+                  ? ListView.builder(
+                      itemCount: list.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        var ctx = 666;
+                        print("woshinidie");
+                        print(ctx);
+                        return index % 2 == 0 ? Text('123456') : Text('654321');
+                      })
+                  : a == 2222
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                              if (a is Map<dynamic, dynamic> &&
+                                  a.containsKey('b'))
+                                Text(a['b'] + '2#232#')
+                              else if (a == 55)
+                                Text('yyyyyyyyyyyy')
+                              else if (a == 556)
+                                Text('tttttttttttt')
+                              else if (a == 999)
+                                Text('rrrrrrrrrrrr')
+                              else if (a == 876)
+                                Text('qqqqqqqqqq'),
+                              if (a == 999)
+                                Text('wwwwwwwwww')
+                              else if (a == 5)
+                                Text('eeeeeeeeeeeee'),
+                              Text(fuckYou)
+                            ])
+                      : Text('sbdx--wriririrriririri')));
 }
+
 
 ```
