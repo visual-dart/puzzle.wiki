@@ -22,16 +22,14 @@
     </x:ViewUnit>
 
     <x:ViewUnit ref="fuckYou">fuck you !</x:ViewUnit>
-
     <!-- ViewBuilder -->
     <x:ViewBuilder
             ref="itemFn"
-            pass-context="BuildContext"
-            pass-index="int"
-            namedPass-source-xxx="String"
-            var-ctx="context">
+            params="context, int index"
+            vars="ctx = context; ctxStr = context.toString()">
         <x:Execution>print("woshinidie")</x:Execution>
         <x:Execution>print(ctx)</x:Execution>
+        <x:Execution>print(ctxStr)</x:Execution>
         <Text x:if="index % 2 == 0">123456</Text>
         <Text x:else="">654321</Text>
     </x:ViewBuilder>
@@ -55,9 +53,8 @@
                 <!-- Inner ViewBuilder -->
                 <x:ViewBuilder
                         x:slot="itemBuilder"
-                        pass-context="BuildContext"
-                        pass-index="int"
-                        namedPass-source-xxx="String"
+                        param-context="BuildContext"
+                        param-index="int"
                         var-ctx="666">
                     <x:Execution>print("woshinidie")</x:Execution>
                     <x:Execution>print(ctx)</x:Execution>
@@ -65,9 +62,12 @@
                     <Text x:else="">654321</Text>
                 </x:ViewBuilder>
             </ListView.builder>
+            <Text
+                    x:slot="body"
+                    x:else-if="a == 2222">sbdx--wriririrriririri</Text>
             <Column
                     x:slot="body"
-                    x:else-if="a == 2222"
+                    x:else=""
                     mainAxisAlignment="{{ MainAxisAlignment.center }}">
                 <x:NodeList
                         x:slot="children"
@@ -82,9 +82,6 @@
                     <Text>{{ fuckYou }}</Text>
                 </x:NodeList>
             </Column>
-            <Text
-                    x:slot="body"
-                    x:else="">sbdx--wriririrriririri</Text>
         </Scaffold>
     </MaterialApp>
 
@@ -157,10 +154,12 @@ Widget bindXDML(BuildContext context, dynamic a, dynamic list,
   var appBarTpl =
       AppBar(title: Text('Welcome to Flutter' + ' ' + _platformVersion));
   var fuckYou = 'fuck you !';
-  var itemFn = (BuildContext context, int index) {
+  var itemFn = (dynamic context, int index) {
     var ctx = context;
+    var ctxStr = context.toString();
     print("woshinidie");
     print(ctx);
+    print(ctxStr);
     return index % 2 == 0 ? Text('123456') : Text('654321');
   };
   return MaterialApp(
@@ -179,7 +178,8 @@ Widget bindXDML(BuildContext context, dynamic a, dynamic list,
                         return index % 2 == 0 ? Text('123456') : Text('654321');
                       })
                   : a == 2222
-                      ? Column(
+                      ? Text('sbdx--wriririrriririri')
+                      : Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                               if (a is Map<dynamic, dynamic> &&
@@ -198,9 +198,7 @@ Widget bindXDML(BuildContext context, dynamic a, dynamic list,
                               else if (a == 5)
                                 Text('eeeeeeeeeeeee'),
                               Text(fuckYou)
-                            ])
-                      : Text('sbdx--wriririrriririri')));
+                            ])));
 }
-
 
 ```
