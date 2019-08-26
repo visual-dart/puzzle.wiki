@@ -45,16 +45,22 @@
                     itemBuilder="{{ itemFn }}" />
             <Column
                     x:slot="body"
-                    x:else=""
-                    bind:mainAxisAlignment="MainAxisAlignment.center">
+                    x:else-if="a == 2222"
+                    mainAxisAlignment="{{ MainAxisAlignment.center }}">
                 <x:NodeList
                         x:slot="children"
                         type="Widget">
                     <Text x:if="a is Map<dynamic, dynamic> && a.containsKey('b')">{{ a['b'] + '2#232#' }}</Text>
-                    <Text x:else="">666</Text>
+                    <Text x:else-if="a == 55">666</Text>
+                    <Text x:else-if="a == 556">6667</Text>
+                    <Text x:else-if="a == 999">6467</Text>
+                    <Text x:else="">999</Text>
                     <Text>{{ fuckYou }}</Text>
                 </x:NodeList>
             </Column>
+            <Text
+                    x:slot="body"
+                    x:else="">sbdx</Text>
         </Scaffold>
     </MaterialApp>
 </x:Page>
@@ -130,7 +136,7 @@ Widget bindXDML(BuildContext context, dynamic a, dynamic list,
     var ctx = context;
     print("woshinidie");
     print(ctx);
-    return index % 2 == 0 ? Text('123456') : Text('654321');
+    return;
   };
   return MaterialApp(
       title: titleText,
@@ -138,14 +144,23 @@ Widget bindXDML(BuildContext context, dynamic a, dynamic list,
           appBar: appBarTpl,
           body: a == null
               ? ListView.builder(itemCount: list.length, itemBuilder: itemFn)
-              : Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                      a is Map<dynamic, dynamic> && a.containsKey('b')
-                          ? Text(a['b'] + '2#232#')
-                          : Text('666'),
-                      Text(fuckYou)
-                    ])));
+              : a == 2222
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                          if (a is Map<dynamic, dynamic> && a.containsKey('b'))
+                            Text(a['b'] + '2#232#')
+                          else if (a == 55)
+                            Text('666')
+                          else if (a == 556)
+                            Text('6667')
+                          else if (a == 999)
+                            Text('6467')
+                          else
+                            Text('999'),
+                          Text(fuckYou)
+                        ])
+                  : Text('sbdx')));
 }
 
 ```
