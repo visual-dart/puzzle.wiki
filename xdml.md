@@ -8,17 +8,21 @@
         xmlns:flutter="https://github.com/flutter/flutter/wiki"
         path="./demo.dart"
         class="MyApp">
+
     <!-- ReferenceGroup -->
     <x:Reference>
         <x:Import path="package:flutter/material.dart"></x:Import>
     </x:Reference>
+
     <!-- PartialVuiew -->
     <x:ViewUnit ref="appBarTpl">
         <AppBar>
             <Text x:slot="title">{{ 'Welcome to Flutter' + ' ' + _platformVersion }}</Text>
         </AppBar>
     </x:ViewUnit>
+
     <x:ViewUnit ref="fuckYou">fuck you !</x:ViewUnit>
+
     <!-- PartialVuiewFn -->
     <x:ViewGenerator
             ref="itemFn"
@@ -31,6 +35,7 @@
         <Text x:if="index % 2 == 0">123456</Text>
         <Text x:else="">654321</Text>
     </x:ViewGenerator>
+
     <!-- Host -->
     <MaterialApp
             x:host="build"
@@ -63,6 +68,7 @@
                     x:else="">sbdx</Text>
         </Scaffold>
     </MaterialApp>
+
 </x:Page>
 ```
 
