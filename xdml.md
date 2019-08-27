@@ -3,11 +3,11 @@
 <!DOCTYPE xdml>
 <!-- Page -->
 <x:Page
-        xmlns:x="https://github.com/miao17game/xdml/wiki/xdml"
-        xmlns:bind="https://github.com/miao17game/xdml/wiki/bind"
+        xmlns:x="https://github.com/visual-dart/xdml/wiki/xdml"
+        xmlns:bind="https://github.com/visual-dart/xdml/wiki/bind"
         xmlns:flutter="https://github.com/flutter/flutter/wiki"
         path="./demo.dart"
-        class="MyApp">
+        class="MyAppState">
 
     <!-- ReferenceGroup -->
     <x:ReferenceGroup>
@@ -17,7 +17,12 @@
     <!-- PartialVuiew -->
     <x:ViewUnit ref="appBarTpl">
         <AppBar>
-            <Text x:slot="title">{{ 'Welcome to Flutter' + ' ' + _platformVersion }}</Text>
+            <Text x:slot="title">{{
+                'Welcome to Flutter'
+                + ' '
+                + bind:i = platformVersion
+                + bind:i = titleText
+            }}</Text>
         </AppBar>
     </x:ViewUnit>
 
@@ -72,12 +77,13 @@
                 <x:NodeList
                         x:slot="children"
                         type="Widget">
-                    <Text x:if="a is Map<dynamic, dynamic> && a.containsKey('b')">{{ a['b'] + '2#232#' }}</Text>
+                    <x:Virtual._rule value="a is Map<dynamic, dynamic> && a.containsKey('b')" />
+                    <Text x:if="bind:v = _rule">{{ a['b'] + '2#232#' }}</Text>
                     <Text x:else-if="a == 55">yyyyyyyyyyyy</Text>
                     <Text x:else-if="a == 556">tttttttttttt</Text>
                     <Text x:else-if="a == 999">rrrrrrrrrrrr</Text>
                     <Text x:else-if="a == 876">qqqqqqqqqq</Text>
-                    <Text x:if="a == 999">wwwwwwwwww</Text>
+                    <Text x:if="bind:v = _rule">wwwwwwwwww</Text>
                     <Text x:else-if="a == 5">eeeeeeeeeeeee</Text>
                     <Text>{{ fuckYou }}</Text>
                 </x:NodeList>
@@ -101,12 +107,12 @@ void main() => runApp(MyApp());
 
 class MyApp extends StatefulWidget {
   @override
-  _MyAppState createState() => _MyAppState();
+  MyAppState createState() => MyAppState();
 }
 
 @Binding('main.xaml')
-class _MyAppState extends State<MyApp> {
-  String _platformVersion = 'Unknown';
+class MyAppState extends State<MyApp> {
+  String platformVersion = 'Unknown';
   final String titleText = 'Hello World';
   int _inner(int v) {
     return 555555 + v;
@@ -127,7 +133,7 @@ class _MyAppState extends State<MyApp> {
     }
     if (!mounted) return;
     setState(() {
-      _platformVersion = platformVersion;
+      platformVersion = platformVersion;
     });
   }
 
@@ -137,8 +143,7 @@ class _MyAppState extends State<MyApp> {
     print(_inner(a['a']));
     var list = [1, 2, 3, 4, 5, 6, 7, 8];
     var titleText = this.titleText;
-    var _platformVersion = this._platformVersion;
-    return bindXDML(context, a, list, titleText, _platformVersion);
+    return bindXDML(this, context, a, list, titleText);
   }
 }
 
@@ -148,11 +153,15 @@ generated automatically:
 > main.binding.dart
 ```dart
 import 'package:flutter/material.dart';
+import 'main.dart';
 
-Widget bindXDML(BuildContext context, dynamic a, dynamic list,
-    dynamic titleText, dynamic _platformVersion) {
-  var appBarTpl =
-      AppBar(title: Text('Welcome to Flutter' + ' ' + _platformVersion));
+Widget bindXDML(MyAppState __instance, BuildContext context, dynamic a,
+    dynamic list, dynamic titleText) {
+  var appBarTpl = AppBar(
+      title: Text('Welcome to Flutter' +
+          ' ' +
+          __instance.platformVersion +
+          __instance.titleText));
   var fuckYou = 'fuck you !';
   var itemFn = (dynamic context, int index) {
     var ctx = context;
@@ -193,12 +202,14 @@ Widget bindXDML(BuildContext context, dynamic a, dynamic list,
                                 Text('rrrrrrrrrrrr')
                               else if (a == 876)
                                 Text('qqqqqqqqqq'),
-                              if (a == 999)
+                              if (a is Map<dynamic, dynamic> &&
+                                  a.containsKey('b'))
                                 Text('wwwwwwwwww')
                               else if (a == 5)
                                 Text('eeeeeeeeeeeee'),
                               Text(fuckYou)
                             ])));
 }
+
 
 ```
